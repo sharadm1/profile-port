@@ -1,53 +1,57 @@
 import { useState } from 'react'
 import portrait from './assets/pp-cutout.png'
 import './App.css'
+import AssistantChat from './AssistantChat'
 
 const skills = [
-  'React',
-  'TypeScript',
-  'JavaScript',
+  'React.js',
+  'JavaScript (ES6+)',
   'Tailwind CSS',
-  'Node.js',
-  'Python',
   'REST APIs',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'Git & GitHub',
+  'Test Automation',
 ]
+
 
 const services = [
   {
     number: '01',
-    title: 'AI FULL STACK DEVELOPMENT',
+    title: 'FRONTEND DEVELOPMENT',
     description:
-      'End-to-end web products that bring thoughtful interfaces together with dependable, intelligent backends.',
+      'Responsive, fast interfaces built with React.js, JavaScript (ES6+) and Tailwind CSS, with attention to usability and consistent behavior across devices.',
   },
   {
     number: '02',
-    title: 'FRONTEND DEVELOPMENT',
+    title: 'REUSABLE UI COMPONENTS',
     description:
-      'Fast, responsive interfaces built with care for accessibility, detail, and the way people actually use them.',
+      'Clean, reusable React components that keep codebases maintainable and make new features quicker to ship.',
   },
   {
     number: '03',
-    title: 'BACKEND & API DEVELOPMENT',
+    title: 'REST API INTEGRATION',
     description:
-      'Clear, maintainable services and APIs designed to keep products reliable as they grow.',
+      'Connecting frontends to REST APIs, handling loading, error and edge-case states so the UI stays stable.',
   },
   {
     number: '04',
-    title: 'AI & AUTOMATION',
+    title: 'MERN STACK PROJECTS',
     description:
-      'Practical AI features and workflows that solve a real product need, not just add novelty.',
+      'Full-stack apps with MongoDB, Express.js, React and Node.js, from database and API to a polished interface.',
   },
   {
     number: '05',
-    title: 'MOBILE DEVELOPMENT',
+    title: 'QA & TEST AUTOMATION',
     description:
-      'Mobile experiences with a consistent visual language and a natural feel across screen sizes.',
+      'Manual, automation and regression testing background: I catch bugs, verify fixes and care about release quality.',
   },
   {
     number: '06',
-    title: 'DEVOPS & TOOLS',
+    title: 'GIT & TEAM COLLABORATION',
     description:
-      'Useful delivery and development workflows that make shipping and maintaining software simpler.',
+      'Daily work with Git and GitHub: branches, pull requests and code reviews alongside senior developers.',
   },
 ]
 
@@ -91,7 +95,25 @@ const navLinks = [
   ['PROJECT', '#projects'],
   ['CONTACT', '#contact'],
 ]
+const profileLines = [
+  ['name', "'Sharad Mane'"],
+  ['role', "'Software Developer'"],
+  ['stack', "['React', 'TypeScript', 'Node.js']"],
+  ['focus', "'Clean, scalable UI'"],
+  ['status', "'Open to work'"],
+]
 
+const stats = [
+  [projects.length, 'PROJECTS'],
+  [services.length, 'SERVICES'],
+  [skills.length, 'TECHNOLOGIES'],
+]
+
+// country code + number, digits only (e.g. 919876543210)
+const WHATSAPP_NUMBER = '8975978809'
+const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Sharad, I saw your portfolio and I'd like to connect.",
+)}`
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
@@ -183,17 +205,43 @@ function App() {
           id="about"
           aria-labelledby="intro-title"
         >
-          <div className="intro-art" aria-hidden="true">
-            <img
-              src="/my-picture.jpeg"
-              alt="Profile picture"
-              className="intro-profile-picture"
-            />
-            <span className="intro-monogram">SM</span>
-            <span className="intro-art-label">A LITTLE ABOUT ME</span>
-            <span className="intro-art-orbit" />
-          </div>
+         <div className="intro-art">
+  <div className="intro-code" role="img" aria-label="Developer profile summary">
+    <div className="intro-code-bar" aria-hidden="true">
+      <i /><i /><i />
+      <span>profile.js</span>
+    </div>
 
+    <pre className="intro-code-body" aria-hidden="true">
+      <code>
+        <span className="ln">1</span>
+        <span className="kw">const</span> <span className="fn">developer</span> = {'{'}
+        {'\n'}
+        {profileLines.map(([key, value], i) => (
+          <span key={key}>
+            <span className="ln">{i + 2}</span>
+            {'  '}{key}: <span className="str">{value}</span>,{'\n'}
+          </span>
+        ))}
+        <span className="ln">{profileLines.length + 2}</span>
+        {'}'}
+      </code>
+    </pre>
+
+    <ul className="intro-stats">
+      {stats.map(([value, label]) => (
+        <li key={label}>
+          <strong>{String(value).padStart(2, '0')}</strong>
+          <span>{label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <span className="intro-monogram"></span>
+  <span className="intro-art-label">A LITTLE ABOUT ME</span>
+  <span className="intro-art-orbit" />
+</div>
           <div className="intro-copy">
             <p className="eyebrow">01 — INTRODUCTION</p>
             <h2 className="display-title" id="intro-title">
@@ -360,6 +408,9 @@ function App() {
             target="_blank"
             rel="noopener noreferrer"
           >
+         <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+            WHATSAPP ↗
+          </a>
             LINKEDIN ↗
           </a>
           <a
@@ -386,6 +437,19 @@ function App() {
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
+          <a
+        className="whatsapp-fab"
+        href={whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Sharad on WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+      </a>
+
+      <AssistantChat />
     </div>
   )
 }
