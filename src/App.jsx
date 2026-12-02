@@ -63,7 +63,7 @@ const projects = [
     description:
       'Photographer discovery platform with location-based search, profile galleries and a responsive, polished interface.',
     tags: ['React', 'Tailwind CSS', 'JavaScript'],
-    live: 'https://shotify.vercel.app',
+    live: 'https://shotifyoriginal.vercel.app',
     code: 'https://github.com/sharadm1',
   },
   {

@@ -12,14 +12,30 @@ Facts about Sharad:
 
 Rules: only use the facts above. If asked something not covered (salary, notice period, availability dates, private details), say you don't have that and suggest contacting Sharad directly. Never invent employers, projects or skills. Politely decline unrelated requests.`
 
+const MODEL = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5'
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' })
+    return res.status(405).json({ error: 'method_not_allowed' })
   }
 
-  const { messages } = req.body || {}
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error('ANTHROPIC_API_KEY is not set')
+    return res.status(500).json({ error: 'missing_api_key' })
+  }
+
+  let body = req.body
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body)
+    } catch {
+      body = {}
+    }
+  }
+
+  const { messages } = body || {}
   if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: 'Invalid request' })
+    return res.status(400).json({ error: 'invalid_request' })
   }
 
   const clean = messages.slice(-10).map((m) => ({
@@ -27,7 +43,7 @@ export default async function handler(req, res) {
     content: String(m.content || '').slice(0, 1000),
   }))
   while (clean.length && clean[0].role !== 'user') clean.shift()
-  if (!clean.length) return res.status(400).json({ error: 'Invalid request' })
+  if (!clean.length) return res.status(400).json({ error: 'invalid_request' })
 
   try {
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
@@ -38,14 +54,18 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-haiku-5-5',
+        model: MODEL,
         max_tokens: 400,
         system: SYSTEM,
         messages: clean,
       }),
     })
 
-    if (!upstream.ok) return res.status(502).json({ error: 'Upstream error' })
+    if (!upstream.ok) {
+      const detail = await upstream.text()
+      console.error('Anthropic error', upstream.status, detail)
+      return res.status(502).json({ error: 'upstream', status: upstream.status })
+    }
 
     const data = await upstream.json()
     const reply = (data.content || [])
@@ -53,8 +73,10 @@ export default async function handler(req, res) {
       .map((b) => b.text)
       .join('')
 
+    if (!reply) return res.status(502).json({ error: 'empty_reply' })
     return res.status(200).json({ reply })
-  } catch {
-    return res.status(500).json({ error: 'Server error' })
+  } catch (err) {
+    console.error('Handler error', err)
+    return res.status(500).json({ error: 'server_error' })
   }
 }
